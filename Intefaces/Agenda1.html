@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Turnos - Barbería</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #d4a359; /* Color dorado/ocre */
+            display: flex;
+            min-height: 100vh;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 240px;
+            border: 2px solid #b8860b;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 20px;
+        }
+
+        .logo-container {
+            border: 2px solid #b8860b;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #d4a359;
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* HEADER TOP */
+        .top-bar {
+            border: 2px solid #b8860b;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            line-height: 1.1;
+        }
+
+        /* WORKSPACE BODY */
+        .content-body {
+            border: 2px solid #b8860b;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        /* CALENDAR TOOLBAR */
+        .calendar-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-arrow {
+            border: 2px solid #b8860b;
+            background: transparent;
+            color: #d4a359;
+            font-size: 1.5rem;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .current-date {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-left: 10px;
+            color: #ffffff;
+        }
+
+        .view-controls {
+            display: flex;
+            border: 2px solid #b8860b;
+        }
+
+        .btn-view {
+            background: transparent;
+            border: none;
+            border-right: 2px solid #b8860b;
+            color: #d4a359;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-view:last-child {
+            border-right: none;
+        }
+
+        .btn-view.active {
+            background-color: rgba(184, 134, 11, 0.2);
+            color: #ffffff;
+        }
+
+        .btn-new-appointment {
+            border: 2px solid #b8860b;
+            background-color: #d4a359;
+            color: #000000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 25px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* SCHEDULE GRID / TABLE */
+        .schedule-table-container {
+            overflow-x: auto;
+            flex: 1;
+            border: 2px solid #b8860b;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .schedule-table th, 
+        .schedule-table td {
+            border: 1px solid #b8860b;
+            text-align: center;
+            vertical-align: middle;
+            height: 50px;
+        }
+
+        .schedule-table th {
+            background-color: #000000;
+            padding: 10px;
+            font-weight: normal;
+        }
+
+        .time-col {
+            width: 80px;
+            background-color: #000000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .staff-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .staff-icon {
+            font-size: 2rem;
+        }
+
+        .staff-name {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .staff-role {
+            font-size: 0.8rem;
+            color: #d4a359;
+        }
+
+        /* Clases auxiliares para estilizar estados de turno cuando renderices datos desde tu backend */
+        .slot-free {
+            background-color: #c49a62;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        .slot-occupied {
+            background-color: #ff6600;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .slot-booked {
+            background-color: #c49a62;
+            color: #000000;
+            text-align: left;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR / MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span>[ LOGO ]</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><span>🏠</span> Panel</li>
+            <li class="nav-item active"><span>📅</span> Gestión de turnos</li>
+            <li class="nav-item"><span>👥</span> Clientes</li>
+            <li class="nav-item"><span>👥</span> Empleados</li>
+            <li class="nav-item"><span>✂️</span> Servicios</li>
+            <li class="nav-item"><span>📦</span> Inventario</li>
+            <li class="nav-item"><span>🧾</span> Facturación</li>
+            <li class="nav-item"><span>📊</span> Reportes</li>
+            <li class="nav-item"><span>⚙️</span> Configuración</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HEADER TOP -->
+        <header class="top-bar">
+            <h1>Gestión de turnos</h1>
+            <div class="user-profile">
+                <span>🔔<sup>1</sup></span>
+                <span>👤</span>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- PANEL DE GESTIÓN DE TURNOS -->
+        <section class="content-body">
+
+            <!-- BARRA DE HERRAMIENTAS Y NAVEGACIÓN DE FECHAS -->
+            <div class="calendar-toolbar">
+                <div class="nav-controls">
+                    <button class="btn-arrow">&lt;</button>
+                    <button class="btn-arrow">&gt;</button>
+                    <!-- La fecha se cargará de manera dinámica mediante JS / Backend -->
+                    <span class="current-date">--</span>
+                </div>
+
+                <div class="view-controls">
+                    <button class="btn-view active">Día</button>
+                    <button class="btn-view">Semana</button>
+                    <button class="btn-view">Mes</button>
+                </div>
+
+                <button class="btn-new-appointment">Nuevo Turno</button>
+            </div>
+
+            <!-- TABLA PRINCIPAL DE TURNOS -->
+            <div class="schedule-table-container">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th class="time-col"></th>
+                            <!-- Los encabezados de empleados se generarán desde la base de datos -->
+                            <th>
+                                <div class="staff-header">
+                                    <span class="staff-icon">👤</span>
+                                    <span class="staff-name">Empleado 1</span>
+                                    <span class="staff-role">Rol</span>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="staff-header">
+                                    <span class="staff-icon">👤</span>
+                                    <span class="staff-name">Empleado 2</span>
+                                    <span class="staff-role">Rol</span>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="staff-header">
+                                    <span class="staff-icon">👤</span>
+                                    <span class="staff-name">Empleado 3</span>
+                                    <span class="staff-role">Rol</span>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="staff-header">
+                                    <span class="staff-icon">👤</span>
+                                    <span class="staff-name">Empleado 4</span>
+                                    <span class="staff-role">Rol</span>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="staff-header">
+                                    <span class="staff-icon">👤</span>
+                                    <span class="staff-name">Empleado 5</span>
+                                    <span class="staff-role">Rol</span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Las filas de horario y sus celdas correspondientes 
+                             se insertarán dinámicamente desde el Backend -->
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

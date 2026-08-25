@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Barbería</title>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --color-gold: #d4a359;
+            --color-gold-border: #b8860b;
+            --color-text-white: #ffffff;
+            --border-width: 2px;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--color-gold);
+            min-height: 100vh;
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 240px;
+            border: var(--border-width) solid var(--color-gold-border);
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 20px;
+        }
+
+        .logo-container {
+            border: var(--border-width) solid var(--color-gold-border);
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--color-gold);
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .nav-item.active {
+            color: var(--color-text-white);
+        }
+
+        /* === MAIN CONTENT === */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* --- HEADER TOP --- */
+        .top-bar {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            line-height: 1.1;
+        }
+
+        /* --- WORKSPACE BODY --- */
+        .content-body {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        /* BARRA DE BÚSQUEDA Y FILTROS */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            border: var(--border-width) solid var(--color-gold-border);
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            width: 320px;
+            background-color: transparent;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--color-gold);
+            font-size: 1.05rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--color-gold);
+        }
+
+        .search-icon {
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .select-filter {
+            border: var(--border-width) solid var(--color-gold-border);
+            background-color: transparent;
+            color: var(--color-gold);
+            padding: 8px 15px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .select-filter option {
+            background-color: #000000;
+            color: var(--color-gold);
+        }
+
+        .btn-new-client {
+            border: var(--border-width) solid var(--color-gold-border);
+            background-color: var(--color-gold);
+            color: #000000;
+            font-weight: bold;
+            font-size: 1.05rem;
+            padding: 10px 20px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* TABLA DE CLIENTES */
+        .table-container {
+            border: var(--border-width) solid var(--color-gold-border);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, 
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-gold-border);
+        }
+
+        .data-table th {
+            font-weight: bold;
+            font-size: 1rem;
+            color: var(--color-gold);
+        }
+
+        .data-table td {
+            color: var(--color-text-white);
+            font-size: 0.95rem;
+        }
+
+        /* Celdas especiales de acciones */
+        .action-icons {
+            display: flex;
+            gap: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* PAGINACIÓN E INFORMACIÓN INFERIOR */
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            margin-top: auto;
+        }
+
+        .footer-info {
+            font-size: 0.95rem;
+            color: var(--color-gold);
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            border: var(--border-width) solid var(--color-gold-border);
+        }
+
+        .page-item {
+            padding: 8px 14px;
+            border-right: 1px solid var(--color-gold-border);
+            color: var(--color-gold);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .page-item:last-child {
+            border-right: none;
+        }
+
+        .page-item.active {
+            color: var(--color-text-white);
+            background-color: rgba(184, 134, 11, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR / MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span>[ LOGO ]</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><span>🏠</span> Panel</li>
+            <li class="nav-item"><span>📅</span> Gestión de turnos</li>
+            <li class="nav-item active"><span>👥</span> Clientes</li>
+            <li class="nav-item"><span>👥</span> Empleados</li>
+            <li class="nav-item"><span>✂️</span> Servicios</li>
+            <li class="nav-item"><span>📦</span> Inventario</li>
+            <li class="nav-item"><span>🧾</span> Facturación</li>
+            <li class="nav-item"><span>📊</span> Reportes</li>
+            <li class="nav-item"><span>⚙️</span> Configuración</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HEADER TOP -->
+        <header class="top-bar">
+            <h1>Clientes</h1>
+            <div class="user-profile">
+                <span>🔔<sup>1</sup></span>
+                <span>👤</span>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- CUERPO PRINCIPAL -->
+        <section class="content-body">
+
+            <!-- BARRA DE HERRAMIENTAS Y BÚSQUEDA -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar Cliente:">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="right-controls">
+                    <select class="select-filter">
+                        <option value="todos">Estados: Todos</option>
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+
+                    <button class="btn-new-client">Nuevo Cliente</button>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR DE LA TABLA -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Estado</th>
+                            <th>Puntos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Las filas (<tr>) con los clientes se inyectarán dinámicamente desde el backend -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- FOOTER DE TABLA / PAGINACIÓN -->
+            <div class="table-footer">
+                <div class="footer-info">
+                    <!-- Los totales se actualizarán dinámicamente -->
+                    <span>Mostrar -- de -- clientes</span>
+                </div>
+
+                <div class="pagination">
+                    <div class="page-item active">1</div>
+                    <div class="page-item">2</div>
+                    <div class="page-item">3</div>
+                    <div class="page-item">&gt;</div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

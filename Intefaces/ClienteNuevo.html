@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cliente - Barbería</title>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-panel: #a98d6c;
+            --bg-input: #333333;
+            --color-gold: #d4a359;
+            --color-gold-border: #b8860b;
+            --color-text-dark: #000000;
+            --color-text-light: #ffffff;
+            --border-width: 2px;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--color-gold);
+            min-height: 100vh;
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 240px;
+            border: var(--border-width) solid var(--color-gold-border);
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 20px;
+        }
+
+        .logo-container {
+            border: var(--border-width) solid var(--color-gold-border);
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--color-gold);
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .nav-item.active {
+            color: var(--color-text-light);
+        }
+
+        /* === MAIN CONTENT === */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* --- HEADER TOP --- */
+        .top-bar {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            line-height: 1.1;
+        }
+
+        /* --- WORKSPACE BODY --- */
+        .content-body {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        /* PANEL INTERIOR OCRE/BEIGE */
+        .form-panel {
+            background-color: var(--bg-panel);
+            color: var(--color-text-dark);
+            border: var(--border-width) solid var(--color-text-dark);
+            border-radius: 12px;
+            padding: 30px 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* FORMULARIO DE DOS COLUMNAS */
+        .client-form {
+            display: grid;
+            grid-template-columns: auto 1fr auto 1fr;
+            align-items: center;
+            gap: 20px 25px;
+            max-width: 900px;
+            margin-top: 10px;
+        }
+
+        .form-label {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--color-text-dark);
+            text-align: right;
+        }
+
+        .form-input {
+            background-color: var(--bg-input);
+            color: var(--color-text-light);
+            border: none;
+            padding: 10px 15px;
+            font-size: 1rem;
+            outline: none;
+            width: 100%;
+        }
+
+        /* BOTÓN CREAR CLIENTE */
+        .submit-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: auto;
+        }
+
+        .btn-create-client {
+            background-color: #bb9e7e;
+            border: var(--border-width) solid var(--color-text-dark);
+            color: var(--color-text-dark);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .btn-create-client:hover {
+            background-color: #aa8d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR / MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span>[ LOGO ]</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><span>🏠</span> Panel</li>
+            <li class="nav-item"><span>📅</span> Gestión de turnos</li>
+            <li class="nav-item active"><span>👥</span> Clientes</li>
+            <li class="nav-item"><span>👥</span> Empleados</li>
+            <li class="nav-item"><span>✂️</span> Servicios</li>
+            <li class="nav-item"><span>📦</span> Inventario</li>
+            <li class="nav-item"><span>🧾</span> Facturación</li>
+            <li class="nav-item"><span>📊</span> Reportes</li>
+            <li class="nav-item"><span>⚙️</span> Configuración</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HEADER TOP -->
+        <header class="top-bar">
+            <h1>Clientes</h1>
+            <div class="user-profile">
+                <span>🔔<sup>1</sup></span>
+                <span>👤</span>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- PANEL DE TRABAJO -->
+        <section class="content-body">
+
+            <div class="form-panel">
+                <!-- FORMULARIO LIMPIO LISTO PARA EL BACKEND -->
+                <form class="client-form" onsubmit="return false;">
+                    
+                    <label class="form-label" for="nombre">Nombre del cliente:</label>
+                    <input type="text" id="nombre" class="form-input" placeholder="">
+
+                    <label class="form-label" for="telefono">Teléfono:</label>
+                    <input type="text" id="telefono" class="form-input" placeholder="">
+
+                    <label class="form-label" for="fecha_nacimiento">Fecha de nacimiento:</label>
+                    <input type="text" id="fecha_nacimiento" class="form-input" placeholder="DD/MM/AAAA">
+
+                    <label class="form-label" for="email">Email:</label>
+                    <input type="email" id="email" class="form-input" placeholder="">
+
+                </form>
+
+                <!-- BOTÓN ACCIÓN -->
+                <div class="submit-container">
+                    <button type="submit" class="btn-create-client">Crear cliente</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Barbería</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #d4a359; /* Color dorado/ocre de los bordes y texto */
+            display: flex;
+            min-height: 100vh;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 240px;
+            border: 2px solid #b8860b;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 20px;
+        }
+
+        .logo-container {
+            border: 2px solid #b8860b;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #d4a359;
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* HEADER */
+        .top-bar {
+            border: 2px solid #b8860b;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            line-height: 1.1;
+        }
+
+        /* DASHBOARD CONTENT AREA */
+        .dashboard-body {
+            border: 2px solid #b8860b;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1;
+        }
+
+        /* METRIC CARDS TOP */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .metric-card {
+            border: 2px solid #b8860b;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 120px;
+            position: relative;
+        }
+
+        .metric-title {
+            font-size: 0.95rem;
+        }
+
+        .metric-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .metric-link {
+            font-size: 0.8rem;
+            color: #ff8c00;
+            text-align: right;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* LOWER SECTIONS GRID */
+        .lower-grid {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1.5fr;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .panel-box {
+            border: 2px solid #b8860b;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #d4a359;
+        }
+
+        /* TABLA DE AGENDA RÁPIDA */
+        .agenda-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #ffffff;
+        }
+
+        .agenda-table tr {
+            border-bottom: 1px solid #333;
+        }
+
+        .agenda-table td {
+            padding: 10px 5px;
+            font-size: 0.95rem;
+        }
+
+        .agenda-table .time {
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 60px;
+        }
+
+        .status-confirmed {
+            color: #00ff00;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .table-footer-link {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 10px;
+            color: #ff8c00;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* SECCIÓN DEL GRÁFICO (CONTENEDOR VACÍO PREPARADO) */
+        .chart-placeholder {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 180px;
+        }
+
+        .donut-shape-empty {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 25px solid #333; /* Espacio reservado para el gráfico */
+        }
+
+        .chart-legend {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ALERTAS */
+        .alerts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .alert-card {
+            border: 2px solid #b8860b;
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #ffffff;
+        }
+
+        .alert-icon {
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR / MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span>[ LOGO ]</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active"><span>🏠</span> Panel</li>
+            <li class="nav-item"><span>📅</span> Gestión de turnos</li>
+            <li class="nav-item"><span>👥</span> Clientes</li>
+            <li class="nav-item"><span>👥</span> Empleados</li>
+            <li class="nav-item"><span>✂️</span> Servicios</li>
+            <li class="nav-item"><span>📦</span> Inventario</li>
+            <li class="nav-item"><span>🧾</span> Facturación</li>
+            <li class="nav-item"><span>📊</span> Reportes</li>
+            <li class="nav-item"><span>⚙️</span> Configuración</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HEADER TOP -->
+        <header class="top-bar">
+            <h1>Panel</h1>
+            <div class="user-profile">
+                <span>🔔<sup>1</sup></span>
+                <span>👤</span>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- CUERPO DE TARJETAS Y TABLAS -->
+        <section class="dashboard-body">
+
+            <!-- METRICAS (TARJETAS SUPERIORES) -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-title">Turnos de hoy</span>
+                    <div class="metric-content">
+                        <span>📅</span>
+                        <!-- El número dinámico irá aquí -->
+                        <span>--</span>
+                    </div>
+                    <span class="metric-link">Ver agenda</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-title">Clientes atendidos</span>
+                    <div class="metric-content">
+                        <span>👥</span>
+                        <!-- El número dinámico irá aquí -->
+                        <span>--</span>
+                    </div>
+                    <span class="metric-link">Ver clientes</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-title">Ingresos del día</span>
+                    <div class="metric-content">
+                        <span>$</span>
+                        <span>******</span>
+                    </div>
+                    <span class="metric-link" style="text-align: right;">👁️</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-title">Stock crítico</span>
+                    <div class="metric-content">
+                        <span>⚠️</span>
+                        <!-- El número dinámico irá aquí -->
+                        <span>--</span>
+                    </div>
+                    <span class="metric-link">Ver inventario</span>
+                </div>
+            </div>
+
+            <!-- SECCIÓN INFERIOR -->
+            <div class="lower-grid">
+
+                <!-- TABLA: AGENDA RÁPIDA -->
+                <div class="panel-box">
+                    <h2 class="panel-title">Agenda rápida - Hoy</h2>
+                    
+                    <!-- TABLA ESTRUCTURADA PARA INYECTAR DATOS DESDE LA BD -->
+                    <table class="agenda-table">
+                        <tbody>
+                            <!-- Las filas tr y td se inyectarán desde el backend. 
+                                 Se deja la estructura preparada. -->
+                        </tbody>
+                    </table>
+
+                    <div class="table-footer-link">Ver agenda completa</div>
+                </div>
+
+                <!-- SECCIÓN GRÁFICO (RESERVADO VACÍO) -->
+                <div class="panel-box">
+                    <h2 class="panel-title">Ingresos por sector (hoy)</h2>
+                    
+                    <!-- Espacio en blanco/Placeholder donde se montará la librería gráfica (Chart.js, Canvas, etc.) -->
+                    <div class="chart-placeholder">
+                        <div class="donut-shape-empty"></div>
+                    </div>
+
+                    <!-- Estructura para leyenda de ingresos por sector -->
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span>🔵 Barbería</span>
+                            <strong>$ --</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span>🟣 Uñas</span>
+                            <strong>$ --</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span>🟡 Peluquería</span>
+                            <strong>$ --</strong>
+                        </div>
+                        <hr style="border-color: #333; margin: 5px 0;">
+                        <div class="legend-item">
+                            <span>Total:</span>
+                            <strong>$ --</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN ALERTAS -->
+                <div class="panel-box">
+                    <h2 class="panel-title">Alertas</h2>
+                    
+                    <div class="alerts-container">
+                        <div class="alert-card">
+                            <span class="alert-icon" style="color: red;">⚠️</span>
+                            <span>Stock crítico</span>
+                        </div>
+                        <div class="alert-card">
+                            <span class="alert-icon">📅</span>
+                            <span>Turnos próximos</span>
+                        </div>
+                        <div class="alert-card">
+                            <span class="alert-icon">🎂</span>
+                            <span>Cumpleaños hoy</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

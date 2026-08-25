@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación - Barbería</title>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --color-gold: #d4a359;
+            --color-gold-border: #b8860b;
+            --color-text-white: #ffffff;
+            --color-red: #ff0000;
+            --color-green: #00ff00;
+            --border-width: 2px;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--color-gold);
+            height: 100vh;
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 240px;
+            border: var(--border-width) solid var(--color-gold-border);
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .logo-container {
+            border: var(--border-width) solid var(--color-gold-border);
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--color-gold);
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .nav-item.active {
+            color: var(--color-text-white);
+        }
+
+        /* === MAIN CONTENT === */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+        }
+
+        /* --- HEADER TOP --- */
+        .top-bar {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            line-height: 1.1;
+        }
+
+        /* --- WORKSPACE BODY --- */
+        .content-body {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            height: calc(100% - 60px);
+        }
+
+        /* COLUMNA IZQUIERDA: DETALLE DEL TURNO */
+        .billing-detail {
+            border: var(--border-width) solid var(--color-gold-border);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .billing-section {
+            border-bottom: var(--border-width) solid var(--color-gold-border);
+            padding: 20px;
+        }
+
+        .billing-section.flex-fill {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .billing-section:last-child {
+            border-bottom: none;
+        }
+
+        .billing-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .client-name {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .client-tel {
+            font-size: 1.1rem;
+        }
+
+        .section-header {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* COLUMNA DERECHA: MÉTODO Y PAGO */
+        .billing-actions-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .payment-method-box {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .payment-method-box h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .checkbox-item input[type="radio"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        .amount-box {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .amount-box h3 {
+            font-size: 1.5rem;
+        }
+
+        .amount-input {
+            border: var(--border-width) solid var(--color-gold-border);
+            background: transparent;
+            color: var(--color-gold);
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 10px 15px;
+            width: 80%;
+            outline: none;
+        }
+
+        .change-text {
+            font-size: 1.4rem;
+            margin-top: 5px;
+        }
+
+        .action-buttons {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .btn-cancel {
+            border: var(--border-width) solid var(--color-red);
+            background: transparent;
+            color: var(--color-red);
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 12px 20px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-confirm {
+            border: var(--border-width) solid var(--color-green);
+            background: transparent;
+            color: var(--color-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 12px 20px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR / MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span>[ LOGO ]</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><span>🏠</span> Panel</li>
+            <li class="nav-item"><span>📅</span> Gestión de turnos</li>
+            <li class="nav-item"><span>👥</span> Clientes</li>
+            <li class="nav-item"><span>👥</span> Empleados</li>
+            <li class="nav-item"><span>✂️</span> Servicios</li>
+            <li class="nav-item"><span>📦</span> Inventario</li>
+            <li class="nav-item active"><span>🧾</span> Facturación</li>
+            <li class="nav-item"><span>📊</span> Reportes</li>
+            <li class="nav-item"><span>⚙️</span> Configuración</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HEADER TOP -->
+        <header class="top-bar">
+            <h1>Facturación</h1>
+            <div class="user-profile">
+                <span>🔔<sup>1</sup></span>
+                <span>👤</span>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- CUERPO PRINCIPAL -->
+        <section class="content-body">
+
+            <!-- DETALLE DEL TURNO (COLUMNA IZQUIERDA - 50%) -->
+            <div class="billing-detail">
+                <div class="billing-section">
+                    <h2 class="billing-title">Detalle del turno</h2>
+                    <div class="client-name" id="nombre_cliente"></div>
+                    <div class="client-tel" id="telefono_cliente">Tel: </div>
+                </div>
+
+                <div class="billing-section flex-fill">
+                    <h3 class="section-header">Servicio</h3>
+                    <ul class="item-list" id="lista_servicios">
+                        <!-- Items inyectados dinámicamente -->
+                    </ul>
+                </div>
+
+                <div class="billing-section flex-fill">
+                    <h3 class="section-header">Productos Utilizados</h3>
+                    <ul class="item-list" id="lista_productos">
+                        <!-- Items inyectados dinámicamente -->
+                    </ul>
+                </div>
+
+                <div class="billing-section">
+                    <div class="totals-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$ 0</span>
+                    </div>
+                    <div class="totals-row">
+                        <span>Descuento</span>
+                        <span id="descuento">$ 0</span>
+                    </div>
+                    <div class="grand-total">
+                        <span>Total</span>
+                        <span id="total">$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÉTODO DE PAGO Y COBRO (COLUMNA DERECHA - 50%) -->
+            <form id="form_facturacion" class="billing-actions-form" onsubmit="return false;">
+                <div class="payment-method-box">
+                    <h3>Metodo</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            Efectivo
+                            <input type="radio" name="metodo_pago" value="efectivo">
+                        </label>
+                        <label class="checkbox-item">
+                            Transferencia
+                            <input type="radio" name="metodo_pago" value="transferencia">
+                        </label>
+                        <label class="checkbox-item">
+                            Mercado Pago
+                            <input type="radio" name="metodo_pago" value="mercado_pago">
+                        </label>
+                        <label class="checkbox-item">
+                            Tarjeta
+                            <input type="radio" name="metodo_pago" value="tarjeta">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="amount-box">
+                    <h3>Monto recibido</h3>
+                    <input type="text" id="monto_recibido" class="amount-input" placeholder="$ 0">
+                    <div class="change-text">Vuelto : <span id="vuelto">$ 0</span></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-confirm">Confirmar Cobro</button>
+                </div>
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

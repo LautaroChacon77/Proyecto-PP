@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Barbería</title>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-panel: #a98d6c;
+            --color-gold: #d4a359;
+            --color-gold-border: #b8860b;
+            --color-text-white: #ffffff;
+            --color-text-dark: #000000;
+            --border-width: 2px;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--color-gold);
+            height: 100vh;
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 240px;
+            border: var(--border-width) solid var(--color-gold-border);
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .logo-container {
+            border: var(--border-width) solid var(--color-gold-border);
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--color-gold);
+            cursor: pointer;
+            padding: 5px;
+            text-decoration: underline;
+        }
+
+        .nav-item.active {
+            color: var(--color-text-white);
+        }
+
+        /* === MAIN CONTENT === */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+        }
+
+        /* --- HEADER TOP --- */
+        .top-bar {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            line-height: 1.1;
+        }
+
+        /* --- WORKSPACE BODY --- */
+        .content-body {
+            border: var(--border-width) solid var(--color-gold-border);
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            height: calc(100% - 60px);
+        }
+
+        /* COLUMNA IZQUIERDA: GENERAR REPORTES */
+        .generate-reports-panel {
+            border: var(--border-width) solid var(--color-gold-border);
+            flex: 1;
+            padding: 25px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .form-select, 
+        .form-input {
+            border: var(--border-width) solid var(--color-gold-border);
+            background: transparent;
+            color: var(--color-gold);
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .form-select option {
+            background-color: var(--bg-main);
+            color: var(--color-gold);
+        }
+
+        .date-range-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .date-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-generate-pdf {
+            background-color: var(--bg-panel);
+            color: var(--color-text-dark);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: auto;
+            text-align: center;
+        }
+
+        .btn-generate-pdf:hover {
+            background-color: #987d5c;
+        }
+
+        /* COLUMNA DERECHA: REPORTES RECIENTES */
+        .recent-reports-panel {
+            border: var(--border-width) solid var(--color-gold-border);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recent-reports-header {
+            background-color: var(--bg-panel);
+            color: var(--color-text-white);
+            padding: 15px 20px;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .recent-reports-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .report-item {
+            border-bottom: var(--border-width) solid var(--color-gold-border);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .report-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        .report-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .report-name {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--color-gold);
+        }
+
+        .report-date {
+            font-size: 0.95rem;
+            color: #c5a059;
+        }
+
+        .recent-reports-footer {
+            padding: 15px 20px;
+            margin-top: auto;
+        }
+
+        .view-all-link {
+            color: #ff6600;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR / MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <span>[ LOGO ]</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><span>🏠</span> Panel</li>
+            <li class="nav-item"><span>📅</span> Gestión de turnos</li>
+            <li class="nav-item"><span>👥</span> Clientes</li>
+            <li class="nav-item"><span>👥</span> Empleados</li>
+            <li class="nav-item"><span>✂️</span> Servicios</li>
+            <li class="nav-item"><span>📦</span> Inventario</li>
+            <li class="nav-item"><span>🧾</span> Facturación</li>
+            <li class="nav-item active"><span>📊</span> Reportes</li>
+            <li class="nav-item"><span>⚙️</span> Configuración</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HEADER TOP -->
+        <header class="top-bar">
+            <h1>Reportes</h1>
+            <div class="user-profile">
+                <span>🔔<sup>1</sup></span>
+                <span>👤</span>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- CUERPO PRINCIPAL -->
+        <section class="content-body">
+
+            <!-- GENERAR REPORTES (COLUMNA IZQUIERDA) -->
+            <form id="form_generar_reporte" class="generate-reports-panel" onsubmit="return false;">
+                <div>
+                    <h2 class="panel-title">Generar Reportes</h2>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tipo_reporte">Tipo de reporte</label>
+                        <select id="tipo_reporte" class="form-select">
+                            <option value="ingreso">Informe de ingreso</option>
+                            <option value="servicios">Servicios más vendidos</option>
+                            <option value="empleados">Rendimiento de empleados</option>
+                            <option value="inventario">Movimientos de inventario</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="periodo">Periodo</label>
+                        <select id="periodo" class="form-select">
+                            <option value="mes_actual">Este mes</option>
+                            <option value="mes_anterior">Mes anterior</option>
+                            <option value="ultimo_trimestre">Último trimestre</option>
+                            <option value="personalizado">Personalizado</option>
+                        </select>
+                    </div>
+
+                    <div class="date-range-container">
+                        <div class="date-group">
+                            <label class="form-label" for="fecha_desde">Desde</label>
+                            <input type="text" id="fecha_desde" class="form-input" placeholder="DD/MM/AAAA">
+                        </div>
+
+                        <div class="date-group">
+                            <label class="form-label" for="fecha_hasta">Hasta</label>
+                            <input type="text" id="fecha_hasta" class="form-input" placeholder="DD/MM/AAAA">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generate-pdf">Generar PDF</button>
+            </form>
+
+            <!-- REPORTES RECIENTES (COLUMNA DERECHA) -->
+            <div class="recent-reports-panel">
+                <div class="recent-reports-header">
+                    Reportes recientes
+                </div>
+
+                <ul class="recent-reports-list" id="lista_reportes_recientes">
+                    <!-- Filas dinámicas listas para poblar desde Backend -->
+                </ul>
+
+                <div class="recent-reports-footer">
+                    <a href="#" class="view-all-link">Ver todos los reportes</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
