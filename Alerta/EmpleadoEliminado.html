@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diálogo - Confirmación Eliminación de Empleado</title>
+    <style>
+        :root {
+            --bg-dialog: #b5926c;
+            --btn-bg: #c9a37a;
+            --border-outer-gold: #c5a059;
+            --border-inner-black: #000000;
+            --color-text-dialog: #2b2b2b;
+            --font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: #000000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* FONDO OSCURECIDO (OVERLAY) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* CUADRO EXTERIOR (BORDE DORADO FINO) */
+        .dialog-container {
+            border: 2px solid var(--border-outer-gold);
+            padding: 3px;
+            background-color: transparent;
+        }
+
+        /* CUADRO INTERIOR (BORDE NEGRO Y CONTENIDO) */
+        .dialog-box {
+            background-color: var(--bg-dialog);
+            border: 3px solid var(--border-inner-black);
+            width: 440px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 20px 15px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* MENSAJE PRINCIPAL */
+        .dialog-title {
+            color: var(--color-text-dialog);
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* CONTENEDOR DE BOTONES */
+        .dialog-actions {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* BOTONES SI / NO */
+        .btn-dialog {
+            background-color: var(--btn-bg);
+            border: none;
+            color: var(--color-text-dialog);
+            font-family: var(--font-family);
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 8px 30px;
+            cursor: pointer;
+            text-decoration: underline;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .btn-dialog:hover {
+            background-color: #be9870;
+        }
+
+        /* TEXTO DE PRECAUCIÓN */
+        .dialog-warning {
+            color: var(--color-text-dialog);
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY Y CUADRO DE DIÁLOGO INTERACTIVO -->
+    <div class="modal-overlay" id="dialog_confirmar_eliminar_empleado">
+        <div class="dialog-container">
+            <div class="dialog-box" role="dialog" aria-modal="true">
+                
+                <h2 class="dialog-title" id="dialog_message_text">
+                    Desea eliminar al<br>Empleado:
+                </h2>
+
+                <div class="dialog-actions">
+                    <button type="button" class="btn-dialog" id="btn_confirm_si">Si</button>
+                    <button type="button" class="btn-dialog" id="btn_confirm_no">No</button>
+                </div>
+
+                <p class="dialog-warning">
+                    Precaución “una vez borrado los datos se perderán de forma permanente”
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

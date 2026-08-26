@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diálogo - Turno Creado con Éxito</title>
+    <style>
+        :root {
+            --bg-dialog: #b5926c;
+            --border-outer-gold: #c5a059;
+            --border-inner-black: #000000;
+            --color-text-dialog: #2b2b2b;
+            --font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: #000000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* FONDO OSCURECIDO (OVERLAY) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* CUADRO EXTERIOR (BORDE DORADO FINO) */
+        .dialog-container {
+            border: 2px solid var(--border-outer-gold);
+            padding: 3px; /* Espacio fino entre los dos bordes */
+            background-color: transparent;
+        }
+
+        /* CUADRO INTERIOR (BORDE NEGRO Y CONTENIDO) */
+        .dialog-box {
+            background-color: var(--bg-dialog);
+            border: 3px solid var(--border-inner-black);
+            width: 440px;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* TEXTO DEL DIÁLOGO */
+        .dialog-message {
+            color: var(--color-text-dialog);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY Y CUADRO DE DIÁLOGO CON DOBLE BORDE -->
+    <div class="modal-overlay" id="dialog_turno_exito">
+        <div class="dialog-container">
+            <div class="dialog-box" role="dialog" aria-modal="true">
+                <p class="dialog-message" id="dialog_message_text">
+                    Turno creado con exito
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
