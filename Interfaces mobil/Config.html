@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Caco - Configuración de Perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-negro: #050505;
+            --dorado-panel: #c69c6d;
+            --dorado-interior: #b69470;
+            --dorado-input: #cfa97e;
+            --dorado-borde: #c69c6d;
+            --negro-borde: #141414;
+            --texto-oscuro: #111111;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-negro);
+            color: var(--texto-oscuro);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            padding: clamp(0.75rem, 2.5vw, 1.5rem);
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* --- BARRA SUPERIOR (LOGO + PERFIL) --- */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.6rem, 2vw, 1.25rem);
+            width: 100%;
+        }
+
+        .logo-pill {
+            border: 3px solid var(--dorado-borde);
+            border-radius: 999px;
+            padding: 0.35rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background-color: var(--bg-negro);
+        }
+
+        .logo-pill svg {
+            width: clamp(72px, 12vw, 110px);
+            height: auto;
+        }
+
+        .user-pill {
+            flex: 1;
+            border: 3px solid var(--dorado-borde);
+            border-radius: 999px;
+            padding: 0.55rem clamp(1rem, 3vw, 2rem);
+            display: flex;
+            align-items: center;
+            gap: clamp(0.65rem, 2vw, 1.25rem);
+            background-color: var(--bg-negro);
+            min-width: 0;
+        }
+
+        .notif-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #e61919;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .avatar-circle {
+            width: clamp(36px, 5vw, 44px);
+            height: clamp(36px, 5vw, 44px);
+            border-radius: 50%;
+            border: 2.5px solid var(--dorado-borde);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .user-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--dorado-panel);
+            font-size: clamp(1.1rem, 3vw, 1.65rem);
+            font-weight: 800;
+            line-height: 1.05;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-role {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--dorado-panel);
+            font-size: clamp(0.85rem, 2vw, 1.05rem);
+            font-weight: 700;
+        }
+
+        /* --- MENÚ HAMBURGUESA --- */
+        .menu-row {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hamburger-btn {
+            background-color: var(--bg-negro);
+            border: 3px solid var(--dorado-borde);
+            border-radius: 999px;
+            padding: 0.45rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: transform 0.15s ease;
+        }
+
+        .hamburger-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .hamburger-btn span {
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: var(--dorado-panel);
+            border-radius: 2px;
+        }
+
+        .nav-dropdown {
+            display: none;
+            position: absolute;
+            top: 52px;
+            left: 0;
+            background-color: #121212;
+            border: 2px solid var(--dorado-borde);
+            border-radius: 16px;
+            padding: 0.5rem;
+            z-index: 20;
+            min-width: 210px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85);
+        }
+
+        .nav-dropdown.open {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .nav-dropdown a {
+            color: var(--dorado-panel);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.55rem 0.9rem;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .nav-dropdown a:hover {
+            background-color: rgba(198, 156, 109, 0.18);
+        }
+
+        /* --- PANEL DE INFORMACIÓN PERSONAL --- */
+        .seccion-panel {
+            background-color: var(--dorado-panel);
+            border-radius: 36px;
+            padding: clamp(1.35rem, 3.5vw, 2.25rem) clamp(1.15rem, 3vw, 2rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+        }
+
+        .seccion-titulo {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            font-weight: 800;
+            color: var(--texto-oscuro);
+            text-align: center;
+        }
+
+        .caja-interior {
+            width: 100%;
+            background-color: var(--dorado-interior);
+            border: 3px solid var(--negro-borde);
+            border-radius: 14px;
+            padding: clamp(0.75rem, 2.5vw, 1.35rem) clamp(0.9rem, 2.5vw, 1.5rem);
+        }
+
+        .dato-fila {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0.25rem;
+            border-bottom: 1.5px solid rgba(17, 17, 17, 0.22);
+            font-size: clamp(0.88rem, 2vw, 0.98rem);
+            font-weight: 700;
+            gap: 1rem;
+        }
+
+        .dato-fila:last-child {
+            border-bottom: none;
+        }
+
+        .dato-etiqueta {
+            color: var(--texto-oscuro);
+            flex-shrink: 0;
+        }
+
+        .dato-valor {
+            color: var(--texto-oscuro);
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .dato-input {
+            background-color: var(--dorado-input);
+            border: 2px solid var(--negro-borde);
+            border-radius: 999px;
+            padding: 0.35rem 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+            text-align: right;
+            width: 100%;
+            max-width: 280px;
+            outline: none;
+        }
+
+        /* Botones */
+        .botones-grupo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        .btn-accion {
+            background-color: var(--dorado-interior);
+            color: var(--texto-oscuro);
+            border: 2px solid var(--negro-borde);
+            border-radius: 999px;
+            padding: 0.6rem 2.4rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn-accion:hover {
+            background-color: #cca982;
+            transform: translateY(-1px);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+        }
+
+        .mensaje-guardado {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1b4d1e;
+            display: none;
+        }
+
+        .mensaje-guardado.visible {
+            display: block;
+        }
+
+        /* --- RESPONSIVE MÓVIL --- */
+        @media (max-width: 540px) {
+            .seccion-panel {
+                border-radius: 26px;
+            }
+
+            .dato-fila {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.35rem;
+                padding: 0.85rem 0.15rem;
+            }
+
+            .dato-valor,
+            .dato-input {
+                text-align: left;
+                max-width: 100%;
+            }
+
+            .btn-accion {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ENCABEZADO SUPERIOR -->
+        <header class="top-bar">
+            <!-- Logo Barbería Caco -->
+            <a href="panel.html" class="logo-pill" aria-label="Volver al panel">
+                <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Logo Barbería Caco">
+                    <g fill="#C69C6D">
+                        <polygon points="38,48 40,53 45,53 41,56 42,61 38,58 34,61 35,56 31,53 36,53" />
+                        <polygon points="55,34 57,39 62,39 58,42 59,47 55,44 51,47 52,42 48,39 53,39" />
+                        <polygon points="78,22 80,27 85,27 81,30 82,35 78,32 74,35 75,30 71,27 76,27" />
+                        <polygon points="110,16 112,21 117,21 113,24 114,29 110,26 106,29 107,24 103,21 108,21" />
+                        <polygon points="142,22 144,27 149,27 145,30 146,35 142,32 138,35 139,30 135,27 140,27" />
+                        <polygon points="165,34 167,39 172,39 168,42 169,47 165,44 161,47 162,42 158,39 163,39" />
+                        <polygon points="182,48 184,53 189,53 185,56 186,61 182,58 178,61 179,56 175,53 180,53" />
+                    </g>
+                    <g stroke="#C69C6D" stroke-width="1.8" stroke-linecap="round">
+                        <line x1="20" y1="74" x2="68" y2="74" />
+                        <line x1="30" y1="81" x2="68" y2="81" />
+                        <line x1="15" y1="88" x2="68" y2="88" />
+                        <line x1="152" y1="74" x2="200" y2="74" />
+                        <line x1="152" y1="81" x2="190" y2="81" />
+                        <line x1="152" y1="88" x2="205" y2="88" />
+                    </g>
+                    <path
+                        d="M88 60C84 51 87 38 102 36C100 40 103 43 107 41C105 34 115 31 124 35C134 40 139 51 136 62C134 68 130 72 126 74C128 65 125 57 117 54C107 51 95 54 88 60Z"
+                        fill="#C69C6D" />
+                    <path d="M87 63H119L117 70C115 73 109 73 108 69L106 66L104 69C102 73 95 73 94 69L92 65H87V63Z"
+                        fill="#C69C6D" />
+                    <path d="M90 77C94 72 102 72 106 76C110 72 118 72 122 77C116 76 111 77 106 79C101 77 96 76 90 77Z"
+                        fill="#C69C6D" />
+                    <path
+                        d="M90 73C89 86 92 100 103 109C107 112 111 112 115 109C124 100 127 86 126 73C122 79 119 84 114 85C109 86 102 86 97 84C93 82 91 77 90 73Z"
+                        fill="#C69C6D" />
+                    <polygon points="30,115 48,113 51,132 30,135 38,124" fill="#C69C6D" />
+                    <polygon points="190,115 172,113 169,132 190,135 182,124" fill="#C69C6D" />
+                    <path d="M49 111C90 105 130 105 171 111L167 130C129 124 91 124 53 130L49 111Z" fill="#C69C6D" />
+                </svg>
+            </a>
+
+            <!-- Perfil del Cliente -->
+            <div class="user-pill">
+                <button class="notif-btn" type="button" aria-label="Notificaciones">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="#C69C6D">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>
+                    <span class="notif-badge">1</span>
+                </button>
+
+                <div class="avatar-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#C69C6D">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                    </svg>
+                </div>
+
+                <div class="user-info">
+                    <span class="user-name" id="headerNombre">Juan Perez</span>
+                    <span class="user-role">Cliente</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- BOTÓN MENÚ HAMBURGUESA -->
+        <nav class="menu-row" aria-label="Navegación">
+            <button class="hamburger-btn" id="menuToggle" type="button" aria-expanded="false" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-dropdown" id="navDropdown">
+                <a href="panel.html">Mis Turnos y Reservas</a>
+                <a href="config.html">Configuración de Perfil</a>
+                <a href="index.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- TARJETA DE INFORMACIÓN PERSONAL -->
+        <main class="seccion-panel">
+            <h1 class="seccion-titulo">Información Personal</h1>
+
+            <div class="caja-interior">
+                <div class="dato-fila">
+                    <span class="dato-etiqueta">Nombre:</span>
+                    <span class="dato-valor" id="valNombre">Juan Perez</span>
+                </div>
+
+                <div class="dato-fila">
+                    <span class="dato-etiqueta">Email:</span>
+                    <span class="dato-valor" id="valEmail">JuanPerez@example.com</span>
+                </div>
+
+                <div class="dato-fila">
+                    <span class="dato-etiqueta">Teléfono:</span>
+                    <span class="dato-valor" id="valTelefono">+263-1234567</span>
+                </div>
+
+                <div class="dato-fila">
+                    <span class="dato-etiqueta">Miembro desde:</span>
+                    <span class="dato-valor">15 de Enero, 2024</span>
+                </div>
+            </div>
+
+            <span class="mensaje-guardado" id="mensajeGuardado">Cambios guardados correctamente.</span>
+
+            <div class="botones-grupo">
+                <button type="button" class="btn-accion" id="btnEditar">Editar informacion</button>
+                <button type="button" class="btn-accion btn-secundario" id="btnCancelar"
+                    style="display: none;">Cancelar</button>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // Menú hamburguesa
+        const menuToggle = document.getElementById('menuToggle');
+        const navDropdown = document.getElementById('navDropdown');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navDropdown.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Edición inline de datos del cliente
+        const btnEditar = document.getElementById('btnEditar');
+        const btnCancelar = document.getElementById('btnCancelar');
+        const mensajeGuardado = document.getElementById('mensajeGuardado');
+
+        const valNombre = document.getElementById('valNombre');
+        const valEmail = document.getElementById('valEmail');
+        const valTelefono = document.getElementById('valTelefono');
+        const headerNombre = document.getElementById('headerNombre');
+
+        let editando = false;
+        let datosPrevios = {};
+
+        btnEditar.addEventListener('click', () => {
+            mensajeGuardado.classList.remove('visible');
+
+            if (!editando) {
+                // Entrar en modo edición
+                datosPrevios = {
+                    nombre: valNombre.textContent,
+                    email: valEmail.textContent,
+                    telefono: valTelefono.textContent
+                };
+
+                valNombre.innerHTML = `<input type="text" class="dato-input" id="inputNombre" value="${datosPrevios.nombre}">`;
+                valEmail.innerHTML = `<input type="email" class="dato-input" id="inputEmail" value="${datosPrevios.email}">`;
+                valTelefono.innerHTML = `<input type="tel" class="dato-input" id="inputTelefono" value="${datosPrevios.telefono}">`;
+
+                btnEditar.textContent = 'Guardar cambios';
+                btnCancelar.style.display = 'inline-block';
+                editando = true;
+            } else {
+                // Guardar cambios
+                const nuevoNombre = document.getElementById('inputNombre').value.trim() || datosPrevios.nombre;
+                const nuevoEmail = document.getElementById('inputEmail').value.trim() || datosPrevios.email;
+                const nuevoTelefono = document.getElementById('inputTelefono').value.trim() || datosPrevios.telefono;
+
+                valNombre.textContent = nuevoNombre;
+                valEmail.textContent = nuevoEmail;
+                valTelefono.textContent = nuevoTelefono;
+                headerNombre.textContent = nuevoNombre;
+
+                btnEditar.textContent = 'Editar informacion';
+                btnCancelar.style.display = 'none';
+                mensajeGuardado.classList.add('visible');
+                editando = false;
+            }
+        });
+
+        btnCancelar.addEventListener('click', () => {
+            valNombre.textContent = datosPrevios.nombre;
+            valEmail.textContent = datosPrevios.email;
+            valTelefono.textContent = datosPrevios.telefono;
+
+            btnEditar.textContent = 'Editar informacion';
+            btnCancelar.style.display = 'none';
+            editando = false;
+        });
+    </script>
+
+</body>
+
+</html>
